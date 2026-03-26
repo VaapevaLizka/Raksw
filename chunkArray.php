@@ -1,22 +1,26 @@
 <?php
 declare(strict_types=1);
 
-function wordCount(string $text): array
+function chunkArray(array $items, int $size): array
 {
-    $words = explode(' ', $text);
     $result = [];
+    $chunk = [];
+    $count = 0;
 
-    foreach ($words as $word) {
-        if ($word === '')
-            continue;
-        if (isset($result[$word])) {
-            $result[$word]++;
-        } else {
-            $result[$word] = 1;
+    foreach ($items as $item) {
+        $chunk[] = $item;
+        $count++;
+
+        if ($count === $size) {
+            $result[] = $chunk;
+            $chunk = [];
+            $count = 0;
         }
     }
-
+    if (!empty($chunk)) {
+        $result[] = $chunk;
+    }
     return $result;
 }
 
-var_dump(wordCount("hello world hello"));
+var_dump(chunkArray([1, 2, 3, 4, 5], 2));
